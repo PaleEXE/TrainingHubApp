@@ -7,27 +7,32 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="TagView" customModule="TrainingHubApp" customModuleProvider="target">
+            <connections>
+                <outlet property="pillLabel" destination="bNN-EM-7Q6" id="lkW-WA-tEt"/>
+                <outlet property="roundedView" destination="E5E-6r-G7S" id="yzD-cT-N9k"/>
+            </connections>
+        </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
-        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="iN0-l3-epB" customClass="PillView" customModule="TrainingHubApp" customModuleProvider="target">
-            <rect key="frame" x="0.0" y="0.0" width="141" height="43"/>
+        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="iN0-l3-epB">
+            <rect key="frame" x="0.0" y="0.0" width="149" height="55"/>
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="E5E-6r-G7S" customClass="RoundedView" customModule="TrainingHubApp" customModuleProvider="target">
-                    <rect key="frame" x="0.0" y="0.0" width="141" height="43"/>
+                    <rect key="frame" x="0.0" y="0.0" width="149" height="55"/>
                     <subviews>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bNN-EM-7Q6">
-                            <rect key="frame" x="0.0" y="0.0" width="141" height="43"/>
-                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            <rect key="frame" x="16" y="6" width="117" height="43"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="12"/>
                             <color key="textColor" name="appNutral"/>
                             <nil key="highlightedColor"/>
                         </label>
                     </subviews>
                     <color key="backgroundColor" name="appGreen"/>
                     <constraints>
-                        <constraint firstAttribute="bottom" secondItem="bNN-EM-7Q6" secondAttribute="bottom" id="2vT-wz-rqv"/>
-                        <constraint firstItem="bNN-EM-7Q6" firstAttribute="leading" secondItem="E5E-6r-G7S" secondAttribute="leading" id="Dd8-Ix-LY3"/>
-                        <constraint firstItem="bNN-EM-7Q6" firstAttribute="top" secondItem="E5E-6r-G7S" secondAttribute="top" id="Ytv-JS-2uN"/>
-                        <constraint firstAttribute="trailing" secondItem="bNN-EM-7Q6" secondAttribute="trailing" id="nwg-eT-skH"/>
+                        <constraint firstAttribute="bottom" secondItem="bNN-EM-7Q6" secondAttribute="bottom" constant="6" id="2vT-wz-rqv"/>
+                        <constraint firstItem="bNN-EM-7Q6" firstAttribute="leading" secondItem="E5E-6r-G7S" secondAttribute="leading" constant="16" id="Dd8-Ix-LY3"/>
+                        <constraint firstItem="bNN-EM-7Q6" firstAttribute="top" secondItem="E5E-6r-G7S" secondAttribute="top" constant="6" id="Ytv-JS-2uN"/>
+                        <constraint firstAttribute="trailing" secondItem="bNN-EM-7Q6" secondAttribute="trailing" constant="16" id="nwg-eT-skH"/>
                     </constraints>
                 </view>
             </subviews>
@@ -38,11 +43,7 @@
                 <constraint firstItem="E5E-6r-G7S" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="oyk-mx-eMw"/>
             </constraints>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
-            <connections>
-                <outlet property="pillLabel" destination="bNN-EM-7Q6" id="o6I-LW-IlF"/>
-                <outlet property="roundedView" destination="E5E-6r-G7S" id="3Sx-TY-CuK"/>
-            </connections>
-            <point key="canvasLocation" x="-307.63358778625951" y="363.02816901408454"/>
+            <point key="canvasLocation" x="-301.52671755725191" y="337.67605633802816"/>
         </view>
     </objects>
     <resources>

@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		525AC6C4300CE91300093FC9 /* RxCocoa in Frameworks */ = {isa = PBXBuildFile; productRef = 525AC6C3300CE91300093FC9 /* RxCocoa */; };
+		525AC6C6300CE91700093FC9 /* RxSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 525AC6C5300CE91700093FC9 /* RxSwift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXCopyFilesBuildPhase section */
 		525AC69B300CC95E00093FC9 /* Embed Frameworks */ = {
 			isa = PBXCopyFilesBuildPhase;
@@ -49,6 +54,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				525AC6C6300CE91700093FC9 /* RxSwift in Frameworks */,
+				525AC6C4300CE91300093FC9 /* RxCocoa in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -94,14 +101,14 @@
 			buildRules = (
 			);
 			dependencies = (
-				525AC6A3300CD1C500093FC9 /* PBXTargetDependency */,
-				525AC6A1300CD1C000093FC9 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				525AC675300CC54B00093FC9 /* TrainingHubApp */,
 			);
 			name = TrainingHubApp;
 			packageProductDependencies = (
+				525AC6C3300CE91300093FC9 /* RxCocoa */,
+				525AC6C5300CE91700093FC9 /* RxSwift */,
 			);
 			productName = TrainingHubApp;
 			productReference = 525AC673300CC54B00093FC9 /* TrainingHubApp.app */;
@@ -163,17 +170,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
-
-/* Begin PBXTargetDependency section */
-		525AC6A1300CD1C000093FC9 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			productRef = 525AC6A0300CD1C000093FC9 /* RxCocoa */;
-		};
-		525AC6A3300CD1C500093FC9 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			productRef = 525AC6A2300CD1C500093FC9 /* RxSwift */;
-		};
-/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		525AC687300CC54D00093FC9 /* Debug */ = {
@@ -390,12 +386,12 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		525AC6A0300CD1C000093FC9 /* RxCocoa */ = {
+		525AC6C3300CE91300093FC9 /* RxCocoa */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 525AC697300CC94000093FC9 /* XCRemoteSwiftPackageReference "rxswift" */;
 			productName = RxCocoa;
 		};
-		525AC6A2300CD1C500093FC9 /* RxSwift */ = {
+		525AC6C5300CE91700093FC9 /* RxSwift */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 525AC697300CC94000093FC9 /* XCRemoteSwiftPackageReference "rxswift" */;
 			productName = RxSwift;
