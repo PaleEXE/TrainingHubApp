@@ -3,13 +3,16 @@
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
-        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="TrainingHubViewController" customModule="TrainingHubApp" customModuleProvider="target">
             <connections>
+                <outlet property="FilterButton" destination="xhp-sO-52J" id="u5a-9Y-Bgz"/>
+                <outlet property="materialTableView" destination="NmX-s0-Hr3" id="Vjj-hn-MKD"/>
+                <outlet property="searchBar" destination="YWs-yX-6yh" id="2Bm-Dj-INS"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -20,23 +23,102 @@
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fSQ-kt-CNU">
                     <rect key="frame" x="0.0" y="118" width="393" height="666"/>
-                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="CKa-d9-Ilt">
+                            <rect key="frame" x="0.0" y="0.0" width="393" height="666"/>
+                            <subviews>
+                                <stackView opaque="NO" contentMode="scaleToFill" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="W2m-yL-752">
+                                    <rect key="frame" x="16" y="0.0" width="361" height="42"/>
+                                    <subviews>
+                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="G6t-1z-W2m" userLabel="SearchBarContainer">
+                                            <rect key="frame" x="0.0" y="0.0" width="319" height="42"/>
+                                            <subviews>
+                                                <searchBar contentMode="redraw" searchBarStyle="minimal" placeholder="Search material name" translatesAutoresizingMaskIntoConstraints="NO" id="YWs-yX-6yh" customClass="RightLensSearchBar" customModule="TrainingHubApp" customModuleProvider="target">
+                                                    <rect key="frame" x="0.0" y="0.0" width="319" height="42"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="42" id="UsP-N6-Gsi"/>
+                                                    </constraints>
+                                                    <offsetWrapper key="searchTextPositionAdjustment" horizontal="-16" vertical="0.0"/>
+                                                    <textInputTraits key="textInputTraits"/>
+                                                    <connections>
+                                                        <outlet property="delegate" destination="-1" id="rz8-XL-J7l"/>
+                                                    </connections>
+                                                </searchBar>
+                                            </subviews>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <constraints>
+                                                <constraint firstItem="YWs-yX-6yh" firstAttribute="top" secondItem="G6t-1z-W2m" secondAttribute="top" id="9eA-Bc-11a"/>
+                                                <constraint firstItem="YWs-yX-6yh" firstAttribute="leading" secondItem="G6t-1z-W2m" secondAttribute="leading" id="B6t-Cz-58b"/>
+                                                <constraint firstAttribute="trailing" secondItem="YWs-yX-6yh" secondAttribute="trailing" id="Fq8-Cz-52d"/>
+                                                <constraint firstAttribute="bottom" secondItem="YWs-yX-6yh" secondAttribute="bottom" id="K1e-Vd-18f"/>
+                                            </constraints>
+                                        </view>
+                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="eM2-c8-dtH" customClass="RoundedView" customModule="TrainingHubApp" customModuleProvider="target">
+                                            <rect key="frame" x="319" y="0.0" width="42" height="42"/>
+                                            <subviews>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xhp-sO-52J">
+                                                    <rect key="frame" x="0.0" y="0.0" width="42" height="42"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="42" id="A43-Q6-u3b"/>
+                                                        <constraint firstAttribute="height" constant="42" id="en0-lM-TDg"/>
+                                                    </constraints>
+                                                    <state key="normal" title="Button"/>
+                                                    <buttonConfiguration key="configuration" style="filled" image="slider.horizontal.3" catalog="system">
+                                                        <color key="baseForegroundColor" name="appBlue"/>
+                                                        <color key="baseBackgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    </buttonConfiguration>
+                                                </button>
+                                            </subviews>
+                                            <color key="backgroundColor" name="appNutral"/>
+                                            <constraints>
+                                                <constraint firstAttribute="width" constant="42" id="1zE-X8-42w"/>
+                                                <constraint firstAttribute="height" constant="42" id="8bE-C8-42f"/>
+                                                <constraint firstItem="xhp-sO-52J" firstAttribute="leading" secondItem="eM2-c8-dtH" secondAttribute="leading" id="WYC-nj-Vvk"/>
+                                                <constraint firstAttribute="bottom" secondItem="xhp-sO-52J" secondAttribute="bottom" id="WrN-xb-Aci"/>
+                                                <constraint firstAttribute="trailing" secondItem="xhp-sO-52J" secondAttribute="trailing" id="nM0-fl-Ta6"/>
+                                                <constraint firstItem="xhp-sO-52J" firstAttribute="top" secondItem="eM2-c8-dtH" secondAttribute="top" id="sVH-jZ-d8a"/>
+                                            </constraints>
+                                        </view>
+                                    </subviews>
+                                </stackView>
+                                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="NmX-s0-Hr3">
+                                    <rect key="frame" x="16" y="54" width="361" height="612"/>
+                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </tableView>
+                            </subviews>
+                            <edgeInsets key="layoutMargins" top="0.0" left="16" bottom="0.0" right="16"/>
+                        </stackView>
+                    </subviews>
+                    <color key="backgroundColor" name="appBG"/>
+                    <constraints>
+                        <constraint firstItem="CKa-d9-Ilt" firstAttribute="leading" secondItem="fSQ-kt-CNU" secondAttribute="leading" id="MSt-Aq-i0r"/>
+                        <constraint firstAttribute="trailing" secondItem="CKa-d9-Ilt" secondAttribute="trailing" id="RKj-jm-xyX"/>
+                        <constraint firstItem="CKa-d9-Ilt" firstAttribute="top" secondItem="fSQ-kt-CNU" secondAttribute="top" id="Usv-sD-8MG"/>
+                        <constraint firstAttribute="bottom" secondItem="CKa-d9-Ilt" secondAttribute="bottom" id="eXh-La-zt6"/>
+                    </constraints>
                 </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
-            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <color key="backgroundColor" name="appBG"/>
             <constraints>
                 <constraint firstItem="fSQ-kt-CNU" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="YQd-bF-bsA"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="fSQ-kt-CNU" secondAttribute="bottom" id="iy2-Up-cjD"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="fSQ-kt-CNU" secondAttribute="trailing" id="lko-xQ-0mW"/>
                 <constraint firstItem="fSQ-kt-CNU" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="mrA-23-ae3"/>
             </constraints>
-            <point key="canvasLocation" x="-137" y="126"/>
+            <point key="canvasLocation" x="-138.1679389312977" y="125.35211267605635"/>
         </view>
     </objects>
     <resources>
-        <systemColor name="systemBackgroundColor">
-            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
+        <image name="slider.horizontal.3" catalog="system" width="128" height="99"/>
+        <namedColor name="appBG">
+            <color red="0.93730062250000001" green="0.95949524639999995" blue="0.97447496649999998" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+        </namedColor>
+        <namedColor name="appBlue">
+            <color red="0.18745654819999999" green="0.43955707550000001" blue="0.78156429530000004" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+        </namedColor>
+        <namedColor name="appNutral">
+            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
     </resources>
 </document>

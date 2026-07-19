@@ -6,13 +6,6 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		525AC69A300CC95E00093FC9 /* RxCocoa-Dynamic in Frameworks */ = {isa = PBXBuildFile; productRef = 525AC699300CC95E00093FC9 /* RxCocoa-Dynamic */; };
-		525AC69C300CC95E00093FC9 /* RxCocoa-Dynamic in Embed Frameworks */ = {isa = PBXBuildFile; productRef = 525AC699300CC95E00093FC9 /* RxCocoa-Dynamic */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		525AC69E300CC96900093FC9 /* RxSwift-Dynamic in Frameworks */ = {isa = PBXBuildFile; productRef = 525AC69D300CC96900093FC9 /* RxSwift-Dynamic */; };
-		525AC69F300CC96900093FC9 /* RxSwift-Dynamic in Embed Frameworks */ = {isa = PBXBuildFile; productRef = 525AC69D300CC96900093FC9 /* RxSwift-Dynamic */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-/* End PBXBuildFile section */
-
 /* Begin PBXCopyFilesBuildPhase section */
 		525AC69B300CC95E00093FC9 /* Embed Frameworks */ = {
 			isa = PBXCopyFilesBuildPhase;
@@ -20,8 +13,6 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
-				525AC69F300CC96900093FC9 /* RxSwift-Dynamic in Embed Frameworks */,
-				525AC69C300CC95E00093FC9 /* RxCocoa-Dynamic in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -58,8 +49,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				525AC69E300CC96900093FC9 /* RxSwift-Dynamic in Frameworks */,
-				525AC69A300CC95E00093FC9 /* RxCocoa-Dynamic in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -105,14 +94,14 @@
 			buildRules = (
 			);
 			dependencies = (
+				525AC6A3300CD1C500093FC9 /* PBXTargetDependency */,
+				525AC6A1300CD1C000093FC9 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				525AC675300CC54B00093FC9 /* TrainingHubApp */,
 			);
 			name = TrainingHubApp;
 			packageProductDependencies = (
-				525AC699300CC95E00093FC9 /* RxCocoa-Dynamic */,
-				525AC69D300CC96900093FC9 /* RxSwift-Dynamic */,
 			);
 			productName = TrainingHubApp;
 			productReference = 525AC673300CC54B00093FC9 /* TrainingHubApp.app */;
@@ -174,6 +163,17 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		525AC6A1300CD1C000093FC9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = 525AC6A0300CD1C000093FC9 /* RxCocoa */;
+		};
+		525AC6A3300CD1C500093FC9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = 525AC6A2300CD1C500093FC9 /* RxSwift */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		525AC687300CC54D00093FC9 /* Debug */ = {
@@ -390,15 +390,15 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		525AC699300CC95E00093FC9 /* RxCocoa-Dynamic */ = {
+		525AC6A0300CD1C000093FC9 /* RxCocoa */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 525AC697300CC94000093FC9 /* XCRemoteSwiftPackageReference "rxswift" */;
-			productName = "RxCocoa-Dynamic";
+			productName = RxCocoa;
 		};
-		525AC69D300CC96900093FC9 /* RxSwift-Dynamic */ = {
+		525AC6A2300CD1C500093FC9 /* RxSwift */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 525AC697300CC94000093FC9 /* XCRemoteSwiftPackageReference "rxswift" */;
-			productName = "RxSwift-Dynamic";
+			productName = RxSwift;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
