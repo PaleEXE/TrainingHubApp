@@ -13,7 +13,7 @@ class TrainingHubViewController: UIViewController {
 
     
     @IBOutlet weak var searchTextField: UITextField!
-    @IBOutlet weak var FilterButton: UIButton!
+    @IBOutlet weak var filterButton: UIButton!
     @IBOutlet weak var materialTableView: UITableView!
 
     let disposeBag = DisposeBag()
@@ -35,7 +35,6 @@ class TrainingHubViewController: UIViewController {
         materialTableView.backgroundColor = .clear
         materialTableView.separatorStyle = .none
         materialTableView.rowHeight = UITableView.automaticDimension
-        materialTableView.estimatedRowHeight = 100
 
         materialTableView.register(
             UINib(nibName: "MaterialTableViewCell", bundle: nil),
@@ -46,6 +45,7 @@ class TrainingHubViewController: UIViewController {
     func setupBindings() {
         bindMaterialTableView()
         bindSearchTextField()
+        bindFilterButton()
     }
 
     func bindMaterialTableView() {
@@ -72,6 +72,34 @@ class TrainingHubViewController: UIViewController {
             .subscribe(onNext: { [weak self] in
                 self?.vm.search()
                 self?.searchTextField.resignFirstResponder()
+            })
+            .disposed(by: disposeBag)
+    }
+
+    func bindFilterButton() {
+        filterButton.rx.tap
+            .subscribe(onNext: { [weak self] in
+                let filterVC = FilterViewController(groups: [
+                    FilterGroup(
+                        title: "Material Type",
+                        availableOptions: Tag.generateFilterOptions(includeAll: true),
+                        selectedOptions: []
+                    ),
+                    FilterGroup(
+                        title: "Content Type",
+                        availableOptions: [
+                            FilterOption(label: "PDF", key: "pdf"),
+                            FilterOption(label: "Video", key: "vid")
+                        ],
+                        selectedOptions: []
+                    ),
+                ])
+                
+                if let sheet = filterVC.sheetPresentationController {
+                    sheet.detents = [.medium()]
+                    sheet.prefersGrabberVisible = true
+                }
+                self?.present(filterVC, animated: true)
             })
             .disposed(by: disposeBag)
     }

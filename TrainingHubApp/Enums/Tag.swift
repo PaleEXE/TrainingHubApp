@@ -7,7 +7,7 @@
 
 import UIKit
 
-enum Tag {
+enum Tag: CaseIterable, FilterRepresentable {
     case b2B
     case eReload
     case roaming
@@ -25,6 +25,14 @@ enum Tag {
         case .b2B: return .appYellow
         case .eReload: return .appGreen
         case .roaming: return .appBlue
+        }
+    }
+
+    var key: String {
+        switch self {
+        case .b2B: return "b2b"
+        case .eReload: return "erd"
+        case .roaming: return "rom"
         }
     }
 }
