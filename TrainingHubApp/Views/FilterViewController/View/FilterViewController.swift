@@ -41,6 +41,25 @@ class FilterViewController: UIViewController {
         bindActionControls()
     }
 
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+
+        view.layoutIfNeeded()
+
+        let targetSize = CGSize(
+            width: view.bounds.width,
+            height: UIView.layoutFittingCompressedSize.height
+        )
+
+        let height = view.systemLayoutSizeFitting(
+            targetSize,
+            withHorizontalFittingPriority: .required,
+            verticalFittingPriority: .fittingSizeLevel
+        ).height
+
+        preferredContentSize.height = height
+    }
+
     private func buildDynamicFilterRows() {
         
         let insertIndex = masterStackView.arrangedSubviews.count - 2
@@ -55,7 +74,6 @@ class FilterViewController: UIViewController {
     }
 
     private func bindActionControls() {
-        
         clearFiltersButton.rx.tap
             .subscribe(onNext: { [weak self] in
                 guard let self = self else { return }

@@ -12,14 +12,14 @@ import RxCocoa
 class MaterialTableViewCellModel {
 
     let image: BehaviorRelay<UIImage>
-    let tag: BehaviorRelay<Tag>
+    let type: BehaviorRelay<MaterialType>
     let title: BehaviorRelay<String>
     let description: BehaviorRelay<String>
 
     init(with model: Material) {
         image = BehaviorRelay(value: model.image)
         title = BehaviorRelay(value: model.title)
-        tag = BehaviorRelay(value: model.tag)
+        type = BehaviorRelay(value: model.type)
         description = BehaviorRelay(value: model.description)
     }
 }

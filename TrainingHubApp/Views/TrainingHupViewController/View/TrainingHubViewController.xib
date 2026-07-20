@@ -12,6 +12,7 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="TrainingHubViewController" customModule="TrainingHubApp" customModuleProvider="target">
             <connections>
                 <outlet property="filterButton" destination="xhp-sO-52J" id="u5a-9Y-Bgz"/>
+                <outlet property="filterCollectionView" destination="lsc-tb-QSh" id="FpT-gY-Ruq"/>
                 <outlet property="materialTableView" destination="NmX-s0-Hr3" id="Vjj-hn-MKD"/>
                 <outlet property="searchTextField" destination="RxH-jW-CZV" id="GXN-Ht-acv"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>

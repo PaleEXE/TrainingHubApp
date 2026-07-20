@@ -1,5 +1,5 @@
 //
-//  Tag.swift
+//  MaterialType.swift
 //  TrainingHubApp
 //
 //  Created by test on 19/07/2026.
@@ -7,7 +7,7 @@
 
 import UIKit
 
-enum Tag: CaseIterable, FilterRepresentable {
+enum MaterialType: CaseIterable, FilterRepresentable {
     case b2B
     case eReload
     case roaming

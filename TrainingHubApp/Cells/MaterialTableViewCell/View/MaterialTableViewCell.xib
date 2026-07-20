@@ -20,17 +20,17 @@
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="iVA-nG-ZyW" customClass="RoundedView" customModule="TrainingHubApp" customModuleProvider="target">
                         <rect key="frame" x="0.0" y="8" width="362" height="155"/>
                         <subviews>
-                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="s5d-HB-YtP">
+                            <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="s5d-HB-YtP">
                                 <rect key="frame" x="0.0" y="0.0" width="362" height="155"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Xnq-S8-TeE" customClass="RoundedView" customModule="TrainingHubApp" customModuleProvider="target">
-                                        <rect key="frame" x="12" y="22.666666666666671" width="96" height="110.00000000000001"/>
+                                        <rect key="frame" x="12" y="16" width="72" height="96"/>
                                         <subviews>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="87o-Od-RL8">
-                                                <rect key="frame" x="0.0" y="0.0" width="96" height="110"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="72" height="96"/>
                                                 <constraints>
-                                                    <constraint firstAttribute="height" constant="110" id="Ot5-rp-RmC"/>
-                                                    <constraint firstAttribute="width" constant="96" id="jMe-dN-PSw"/>
+                                                    <constraint firstAttribute="height" constant="96" id="Ot5-rp-RmC" userLabel="height = 96"/>
+                                                    <constraint firstAttribute="width" constant="72" id="jMe-dN-PSw" userLabel="width = 72"/>
                                                 </constraints>
                                             </imageView>
                                         </subviews>
@@ -50,16 +50,16 @@
                                         </userDefinedRuntimeAttributes>
                                     </view>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ai6-xo-hbS">
-                                        <rect key="frame" x="124" y="16" width="226" height="123"/>
+                                        <rect key="frame" x="100" y="16" width="250" height="123"/>
                                         <subviews>
-                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="pi8-bu-a4k">
-                                                <rect key="frame" x="0.0" y="0.0" width="226" height="96.666666666666671"/>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="pi8-bu-a4k">
+                                                <rect key="frame" x="0.0" y="0.0" width="250" height="92"/>
                                                 <subviews>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="EyL-NV-sXX">
-                                                        <rect key="frame" x="0.0" y="0.0" width="226" height="50"/>
+                                                        <rect key="frame" x="0.0" y="0.0" width="250" height="50"/>
                                                         <subviews>
-                                                            <view contentMode="scaleToFill" horizontalHuggingPriority="751" horizontalCompressionResistancePriority="751" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="rAy-T0-jXM" customClass="TagView" customModule="TrainingHubApp" customModuleProvider="target">
-                                                                <rect key="frame" x="0.0" y="0.0" width="226" height="28"/>
+                                                            <view contentMode="scaleToFill" horizontalHuggingPriority="751" horizontalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="rAy-T0-jXM" customClass="MaterialTypeView" customModule="TrainingHubApp" customModuleProvider="target">
+                                                                <rect key="frame" x="0.0" y="0.0" width="0.0" height="28"/>
                                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                                 <constraints>
                                                                     <constraint firstAttribute="height" constant="28" id="ubW-Xg-NCP"/>
@@ -75,14 +75,14 @@
                                                         </constraints>
                                                     </view>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LxO-wQ-peI">
-                                                        <rect key="frame" x="0.0" y="54" width="226" height="19.333333333333329"/>
-                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                        <rect key="frame" x="0.0" y="54" width="36.666666666666664" height="17"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
                                                         <color key="textColor" name="appText"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="5" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eGG-Gx-ig3">
-                                                        <rect key="frame" x="0.0" y="77.333333333333329" width="226" height="19.333333333333329"/>
-                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                        <rect key="frame" x="0.0" y="75" width="35.333333333333336" height="17"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                         <color key="textColor" name="appLightText"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -137,9 +137,9 @@
             </tableViewCellContentView>
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <connections>
-                <outlet property="TagView" destination="rAy-T0-jXM" id="ezJ-Tr-Uta"/>
                 <outlet property="descriptionLabel" destination="eGG-Gx-ig3" id="0KS-Tk-vHu"/>
                 <outlet property="materialImageView" destination="87o-Od-RL8" id="HKi-uR-XVJ"/>
+                <outlet property="materialTypeView" destination="rAy-T0-jXM" id="ezJ-Tr-Uta"/>
                 <outlet property="titleLabel" destination="LxO-wQ-peI" id="Mmc-gk-SmK"/>
             </connections>
             <point key="canvasLocation" x="-83.969465648854964" y="152.46478873239437"/>

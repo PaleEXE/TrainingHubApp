@@ -11,11 +11,14 @@ import RxCocoa
 
 class TrainingHubViewControllerModel {
     let materials = BehaviorRelay(value: [
-        Material(image: UIImage(named: "grock")!, tag: .roaming, title: "Grock", description: "How to make enemy's MM delete game in 6 mins"),
-        Material(image: UIImage(named: "karrie")!, tag: .b2B, title: "Karrie", description: "OH NO!"),
-        Material(image: UIImage(named: "lance")!, tag: .eReload, title: "Lancelot", description: "Swing Swing and the Enemy Vanishes"),
+        Material(image: UIImage(named: "grock")!, type: .roaming, title: "Grock", description: "How to make enemy's MM delete game in 6 mins"),
+        Material(image: UIImage(named: "karrie")!, type: .b2B, title: "Karrie", description: "OH NO!"),
+        Material(image: UIImage(named: "lance")!, type: .eReload, title: "Lancelot", description: "Swing Swing and the enemy vanishes"),
     ])
 
+    let filterGroups = BehaviorRelay(value: [
+        FilterGroup(title: "Material Type", availableOptions: MaterialType.generateFilterOptions(includeAll: true), selectedOptions: [])
+    ])
     let searchedMaterial = BehaviorRelay<[Material]>(value: [])
 
     let searchQuery = BehaviorRelay(value: "")

@@ -1,5 +1,5 @@
 //
-//  TagView.swift
+//  MaterialTypeView.swift
 //  TrainingHubApp
 //
 //  Created by test on 19/07/2026.
@@ -9,17 +9,13 @@ import UIKit
 import RxSwift
 import RxCocoa
 
-import UIKit
-import RxSwift
-import RxCocoa
-
-class TagView: UIView {
+class MaterialTypeView: UIView {
 
     @IBOutlet weak var roundedView: RoundedView!
     @IBOutlet weak var pillLabel: UILabel!
 
     let disposeBag = DisposeBag()
-    var vm: TagViewModel? = nil
+    var vm: MaterialTypeViewModel? = nil
 
     private let gradientLayer = CAGradientLayer()
 
@@ -41,7 +37,7 @@ class TagView: UIView {
 
     private func commonInit() {
         let bundle = Bundle(for: type(of: self))
-        let nib = UINib(nibName: "TagView", bundle: bundle)
+        let nib = UINib(nibName: "MaterialTypeView", bundle: bundle)
         guard let view = nib.instantiate(withOwner: self, options: nil).first as? UIView else { return }
 
         view.translatesAutoresizingMaskIntoConstraints = true
@@ -65,7 +61,7 @@ class TagView: UIView {
         roundedView.layer.cornerRadius = roundedView.frame.height / 2
     }
 
-    func bind(to vm: TagViewModel) {
+    func bind(to vm: MaterialTypeViewModel) {
         self.vm = vm
 
         guard let _ = pillLabel, let roundedView = roundedView else {

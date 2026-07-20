@@ -12,7 +12,7 @@ import RxCocoa
 class MaterialTableViewCell: UITableViewCell {
 
     @IBOutlet weak var materialImageView: UIImageView!
-    @IBOutlet weak var TagView: TagView!
+    @IBOutlet weak var materialTypeView: MaterialTypeView!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var descriptionLabel: UILabel!
 
@@ -28,7 +28,7 @@ class MaterialTableViewCell: UITableViewCell {
         super.prepareForReuse()
         disposeBag = DisposeBag()
         materialImageView.image = nil
-        TagView.pillLabel.text = nil
+        materialTypeView.pillLabel.text = nil
         titleLabel.text = nil
         descriptionLabel.text = nil
     }
@@ -42,8 +42,8 @@ class MaterialTableViewCell: UITableViewCell {
             .drive(materialImageView.rx.image)
             .disposed(by: disposeBag)
 
-        let tagVM = TagViewModel(with: mainVM.tag.value)
-        TagView.bind(to: tagVM)
+        let typeVM = MaterialTypeViewModel(with: mainVM.type.value)
+        materialTypeView.bind(to: typeVM)
 
         mainVM.title
             .asDriver(onErrorJustReturn: "ERR")

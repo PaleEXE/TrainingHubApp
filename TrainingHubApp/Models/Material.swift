@@ -9,13 +9,13 @@ import UIKit
 
 class Material {
     let image: UIImage
-    let tag: Tag
+    let type: MaterialType
     let title: String
     let description: String
 
-    init(image: UIImage, tag: Tag, title: String, description: String) {
+    init(image: UIImage, type: MaterialType, title: String, description: String) {
         self.image = image
-        self.tag = tag
+        self.type = type
         self.title = title
         self.description = description
     }
@@ -23,6 +23,6 @@ class Material {
     func contins(_ query: String) -> Bool{
         return self.description.contains(query) ||
         self.title.contains(query) ||
-        self.tag.label.contains(query)
+        self.type.label.contains(query)
     }
 }
