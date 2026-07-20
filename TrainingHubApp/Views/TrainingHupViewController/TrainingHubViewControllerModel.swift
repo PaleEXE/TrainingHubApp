@@ -25,6 +25,10 @@ class TrainingHubViewControllerModel {
 
     init() {
         searchedMaterial.accept(materials.value)
+
+        filterGroups.subscribe(onNext: { [weak self] 
+
+        })
     }
 
     func search() {

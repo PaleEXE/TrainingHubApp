@@ -6,8 +6,14 @@
 //
 
 
-struct FilterGroup {
+class FilterGroup {
     let title: String
     let availableOptions: [FilterOption]
-    let selectedOptions: [FilterOption]
+    var selectedOptions: [FilterOption]
+
+    init(title: String, availableOptions: [FilterOption], selectedOptions: [FilterOption]) {
+        self.title = title
+        self.availableOptions = availableOptions
+        self.selectedOptions = selectedOptions
+    }
 }

@@ -10,8 +10,6 @@ import RxSwift
 import RxCocoa
 
 class TrainingHubViewController: UIViewController {
-
-    
     @IBOutlet weak var searchTextField: UITextField!
     @IBOutlet weak var filterButton: UIButton!
     @IBOutlet weak var filterCollectionView: UICollectionView!
@@ -80,16 +78,41 @@ class TrainingHubViewController: UIViewController {
     func bindFilterButton() {
         filterButton.rx.tap
             .subscribe(onNext: { [weak self] in
-                guard let self else { return }
+                guard let self = self else { return }
                 let filterVC = FilterViewController(groups: self.vm.filterGroups.value)
+
+                filterVC.applyTapped
+                    .subscribe(onNext: { [weak self] selectedOptionsPerGroup in
+                        guard let self = self else { return }
+
+                        var updatedGroups = self.vm.filterGroups.value
+
+                        for (index, options) in selectedOptionsPerGroup.enumerated() {
+                            if updatedGroups.indices.contains(index) {
+                                updatedGroups[index].selectedOptions = options
+                            }
+                        }
+
+                        self.vm.filterGroups.accept(updatedGroups)
+                    })
+                    .disposed(by: filterVC.disposeBag)
 
                 if let sheet = filterVC.sheetPresentationController {
                     sheet.detents = [
-                        .custom(identifier: .init("dynamic")) { context in
-                            filterVC.preferredContentSize.height
+                        .custom { context in
+                            filterVC.loadViewIfNeeded()
+                            let targetSize = CGSize(width: context.maximumDetentValue, height: UIView.layoutFittingCompressedSize.height)
+                            let stackSize = filterVC.masterStackView.systemLayoutSizeFitting(
+                                targetSize,
+                                withHorizontalFittingPriority: .required,
+                                verticalFittingPriority: .fittingSizeLevel
+                            )
+                            let totalRequiredHeight = stackSize.height + 21 + 50
+                            return min(totalRequiredHeight, context.maximumDetentValue)
                         }
                     ]
                     sheet.prefersGrabberVisible = true
+                    sheet.preferredCornerRadius = 26
                 }
 
                 self.present(filterVC, animated: true)
